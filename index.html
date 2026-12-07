@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SixClips GTA 6 Checklist: money, secrets and rare cars</title>
+<meta name="description" content="Free GTA 6 checklist: easy money methods, secrets, easter eggs and rare cars, with steps, sources and map pins. Tick them off as you go; your ticks stay in your browser.">
+<meta name="theme-color" content="#0b0a1f">
+<meta property="og:title" content="SixClips GTA 6 Checklist">
+<meta property="og:description" content="Tick off every GTA 6 money method, secret and rare car. Steps, sources and map pins.">
+<meta property="og:image" content="assets/logo.png">
+<link rel="icon" href="assets/logo.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="./"><img src="assets/logo.png" alt="SixClips logo" width="44" height="44"><span>SixClips</span></a>
+    <nav class="links"><a id="lnk-yt" href="#" rel="noopener">YouTube</a><a id="lnk-tt" href="#" rel="noopener">TikTok</a></nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>GTA 6 checklist</h1>
+    <p class="lede">Money methods, secrets and rare cars, step by step. Tick them off as you go.</p>
+    <div class="progress" aria-live="polite">
+      <div class="bar"><div id="bar-fill" class="fill"></div></div>
+      <p id="progress-text" class="small"></p>
+    </div>
+  </section>
+
+  <div class="tabs" role="tablist">
+    <button role="tab" id="tab-list" aria-selected="true" aria-controls="panel-list">Checklist</button>
+    <button role="tab" id="tab-map" aria-selected="false" aria-controls="panel-map">Map</button>
+  </div>
+
+  <section id="panel-list" role="tabpanel" aria-labelledby="tab-list">
+    <div class="filters">
+      <input id="q" type="search" placeholder="Search (tank, safe, knife, cops...)" aria-label="Search the checklist">
+      <div id="chips" class="chips" role="group" aria-label="Filter by series"></div>
+      <label class="chk"><input id="hide-done" type="checkbox"> <span>Hide ticked</span></label>
+    </div>
+    <p id="count" class="small"></p>
+    <ol id="list" class="list"></ol>
+    <p id="empty" class="small" hidden>Nothing matches. Clear the search or the filter.</p>
+  </section>
+
+  <section id="panel-map" role="tabpanel" aria-labelledby="tab-map" hidden>
+    <p class="small">Pins show where a guide takes place. Tap a pin to see its guides. Some pins are area level (a district or region), not exact spots.</p>
+    <div class="map-tools">
+      <button id="zin" class="btn" aria-label="Zoom in">+</button>
+      <button id="zout" class="btn" aria-label="Zoom out">-</button>
+      <button id="zreset" class="btn">Reset</button>
+    </div>
+    <div id="map-scroll" class="map-scroll" tabindex="0" aria-label="Map of Leonida with guide pins">
+      <div id="map-inner" class="map-inner">
+        <img id="map-img" src="assets/leonida-map.webp" alt="Map of Leonida (community map)" draggable="false">
+      </div>
+    </div>
+    <div id="pin-panel" class="pin-panel" hidden></div>
+    <p id="map-credit" class="credit"></p>
+  </section>
+
+  <section id="signup" class="card signup" aria-labelledby="signup-h">
+    <h2 id="signup-h">Get new guides first</h2>
+    <p>One email when a new money method or secret goes up. No spam, unsubscribe any time.</p>
+    <!-- Kit form goes here. Until config.js has signupFormUrl this block is a visible placeholder and sends nothing. -->
+    <div id="signup-slot">
+      <div class="field-row">
+        <input type="email" id="signup-email" placeholder="you@example.com" aria-label="Email address" disabled>
+        <button class="btn primary" id="signup-btn" disabled>Opening soon</button>
+      </div>
+      <p class="small" id="signup-note">The email list is opening soon. Follow on YouTube or TikTok in the meantime.</p>
+    </div>
+  </section>
+
+  <section class="card about">
+    <h2>How this works</h2>
+    <ul>
+      <li>Each guide was checked against at least two written GTA 6 guides when it was built. Sources are listed under every guide.</li>
+      <li>Money methods get patched. Every guide shows a patch status; "not rechecked" means it has not been retested since it was built.</li>
+      <li>Your ticks are saved only in this browser on this device. Clearing your browser data clears them. Nothing is sent anywhere.</li>
+    </ul>
+    <div class="row">
+      <button class="btn" id="export">Copy my ticks</button>
+      <button class="btn" id="import">Paste ticks</button>
+      <button class="btn danger" id="reset">Clear all ticks</button>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="small">SixClips is an independent fan project. It is not affiliated with, endorsed by or sponsored by Rockstar Games or Take-Two Interactive. Grand Theft Auto is a trademark of its owner. No official art or logos are used here.</p>
+    <p class="credit" id="foot-credit"></p>
+  </div>
+</footer>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
