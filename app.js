@@ -175,20 +175,37 @@
 
   function render() { progress(); renderList(); if (!$("panel-map").hidden) { renderPins(); if (selected) selectPlace(selected, false); } }
 
-  // ---------- signup placeholder ----------
+  // ---------- signup (Kit form 10296000, double opt-in) ----------
   function signup() {
-    // Kit form: when CFG.signupFormUrl is set (an https Kit form action), enable the field and post to it.
     var url = safeUrl(CFG.signupFormUrl);
-    if (!url) return;
-    var input = $("signup-email"), btn = $("signup-btn");
-    input.disabled = false; btn.disabled = false; btn.textContent = "Join";
-    $("signup-note").textContent = "We use your email only to send new guides.";
-    btn.addEventListener("click", function () {
+    var form = $("signup-form"), input = $("signup-email"), btn = $("signup-btn"), note = $("signup-note");
+    if (!url) {  // no Kit form configured: show the placeholder and send nothing
+      input.disabled = true; btn.disabled = true; btn.textContent = "Opening soon";
+      note.textContent = "The email list is opening soon. Follow on YouTube or TikTok in the meantime.";
+      form.addEventListener("submit", function (ev) { ev.preventDefault(); });
+      return;
+    }
+    var page = safeUrl(CFG.signupPageUrl);
+    function fallback(msg) {
+      note.textContent = msg + " ";
+      if (page) note.appendChild(el("a", { href: page, target: "_blank", rel: "noopener noreferrer", text: "Sign up on the Kit page instead." }));
+    }
+    form.addEventListener("submit", function (ev) {
+      ev.preventDefault();
       var v = input.value.trim();
-      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) { $("signup-note").textContent = "Enter a valid email address."; return; }
-      var f = document.createElement("form"); f.method = "post"; f.action = url; f.target = "_blank";
-      var i = document.createElement("input"); i.type = "hidden"; i.name = "email_address"; i.value = v; f.appendChild(i);
-      document.body.appendChild(f); f.submit(); f.remove();
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) { note.textContent = "Enter a valid email address."; input.focus(); return; }
+      btn.disabled = true; btn.textContent = "Sending...";
+      var fd = new FormData(); fd.append("email_address", v);
+      fetch(url, { method: "POST", body: fd, headers: { Accept: "application/json" } })
+        .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+        .then(function (res) {
+          if (res.j && res.j.url && /^https:\/\/([a-z0-9-]+\.)*kit\.com\//i.test(res.j.url)) { window.location.href = res.j.url; return; }  // Kit's own check page
+          if (res.ok && res.j && !res.j.error && !res.j.errors) {
+            form.hidden = true;
+            note.textContent = "Success! Now check your email to confirm your subscription. If it is not there in a few minutes, check spam.";
+          } else { btn.disabled = false; btn.textContent = "Send me guides"; fallback("Sorry, that did not go through."); }
+        })
+        .catch(function () { btn.disabled = false; btn.textContent = "Send me guides"; fallback("Could not reach the email service."); });
     });
   }
 

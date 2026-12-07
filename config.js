@@ -1,9 +1,10 @@
 // SixClips checklist site config. Edit here, not in app.js.
 window.SIXCLIPS_CONFIG = {
-  // Kit (email) form: paste the Kit form's action URL here once the form exists (Daniel approved a free Kit list on
-  // sixclips.official@gmail.com on 7 Dec 2026; the form is NOT created yet). While this is empty the signup block
-  // shows "opening soon" and sends nothing.
-  signupFormUrl: "",
+  // Kit (email) form "SixClips GTA 6 Checklist" (form id 10296000, double opt-in ON, Kit account sixclips.official@gmail.com).
+  // The site posts the visitor's email to this Kit subscriptions endpoint. Leave empty to show the "opening soon" placeholder.
+  signupFormUrl: "https://app.kit.com/forms/10296000/subscriptions",
+  // Kit-hosted page for the same form: used as the fallback link if the in-page signup fails.
+  signupPageUrl: "https://sixclips.kit.com/eedd02b66f",
   youtube: "https://www.youtube.com/@playsixclips",
   tiktok: "https://www.tiktok.com/@sixclipsofficial"
 };

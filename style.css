@@ -79,3 +79,10 @@ input:disabled{opacity:.6}
 .credit{font-size:12px;color:var(--muted);margin:10px 0}
 .foot{border-top:1px solid var(--line);margin-top:30px;padding:18px 0 calc(24px + env(safe-area-inset-bottom))}
 @media (min-width:700px){.item-head{padding:14px 18px}.detail{padding:0 18px 18px}}
+
+.signup{border-color:#5a2a55;background:linear-gradient(180deg,#1b1238,#15132e)}
+.signup p{margin:6px 0 12px}
+.signup .field-row{align-items:stretch}
+.signup .btn.primary{flex:1 1 160px;min-height:48px;font-size:16px}
+.signup input[type=email]{min-height:48px}
+.signup form[hidden]{display:none}

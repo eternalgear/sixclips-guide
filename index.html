@@ -64,15 +64,15 @@
 
   <section id="signup" class="card signup" aria-labelledby="signup-h">
     <h2 id="signup-h">Get new guides first</h2>
-    <p>One email when a new money method or secret goes up. No spam, unsubscribe any time.</p>
-    <!-- Kit form goes here. Until config.js has signupFormUrl this block is a visible placeholder and sends nothing. -->
-    <div id="signup-slot">
+    <p>Free. One email when a new money method, secret or rare car guide goes up. Unsubscribe any time.</p>
+    <!-- Kit form 10296000. Works without JavaScript (plain POST); app.js upgrades it to an in-page signup. -->
+    <form id="signup-form" action="https://app.kit.com/forms/10296000/subscriptions" method="post" target="_blank" novalidate>
       <div class="field-row">
-        <input type="email" id="signup-email" placeholder="you@example.com" aria-label="Email address" disabled>
-        <button class="btn primary" id="signup-btn" disabled>Opening soon</button>
+        <input type="email" id="signup-email" name="email_address" placeholder="you@example.com" aria-label="Email address" autocomplete="email" inputmode="email" required>
+        <button class="btn primary" id="signup-btn" type="submit">Send me guides</button>
       </div>
-      <p class="small" id="signup-note">The email list is opening soon. Follow on YouTube or TikTok in the meantime.</p>
-    </div>
+    </form>
+    <p class="small" id="signup-note" role="status">We use double opt-in: Kit emails you a link to confirm. Your email goes to Kit, our email provider, and is used to send you these guides.</p>
   </section>
 
   <section class="card about">
@@ -80,7 +80,8 @@
     <ul>
       <li>Each guide was checked against at least two written GTA 6 guides when it was built. Sources are listed under every guide.</li>
       <li>Money methods get patched. Every guide shows a patch status; "not rechecked" means it has not been retested since it was built.</li>
-      <li>Your ticks are saved only in this browser on this device. Clearing your browser data clears them. Nothing is sent anywhere.</li>
+      <li>Your ticks are saved only in this browser on this device and are never sent anywhere. Clearing your browser data clears them.</li>
+      <li>The one thing that leaves your device is your email address, if you join the list. It goes to Kit (our email provider) to send you new guides, and you confirm it by email first.</li>
     </ul>
     <div class="row">
       <button class="btn" id="export">Copy my ticks</button>
